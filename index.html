@@ -1,396 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Islas Hospitality Group — Chef-Led Experiences &amp; Events</title>
-  <meta name="description" content="Chef-led storytelling dinners, cultural demos, and operator workshops. Led by Chef Marc and Mariel Buenaventura. Available for private, corporate, and community events across Canada.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1a1410;
-      --forest: #2d1f18;
-      --forest-mid: #4a3425;
-      --gold: #d4a574;
-      --gold-light: #e8b88a;
-      --gold-dim: rgba(212,165,116,0.15);
-      --cream: #f5f1ea;
-      --mist: #a89878;
-      --mist-dim: rgba(168,152,120,0.4);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--ink); color: var(--cream); overflow-x: hidden; }
-    body::after {
-      content: ''; position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 999;
-    }
-
-    /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 22px 52px; transition: all 0.4s; }
-    nav.scrolled { background: rgba(26,20,16,0.96); backdrop-filter: blur(16px); border-bottom: 1px solid var(--gold-dim); }
-    .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; letter-spacing: 0.1em; color: var(--cream); text-decoration: none; }
-    .nav-logo span { color: var(--gold); }
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-link { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); text-decoration: none; transition: color 0.2s; }
-    .nav-link:hover { color: var(--gold); }
-    .nav-cta { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 10px 20px; border-radius: 2px; text-decoration: none; transition: background 0.2s; }
-    .nav-cta:hover { background: var(--gold-light); }
-
-    /* HERO */
-    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 160px 52px 100px; position: relative; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 120% 80% at 60% 40%, rgba(74,52,37,0.6) 0%, var(--ink) 65%); }
-    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(212,165,116,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(212,165,116,0.04) 1px, transparent 1px); background-size: 72px 72px; mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.3) 40%, transparent); }
-    .hero-content { position: relative; z-index: 2; max-width: 960px; }
-    .status-pill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border: 1px solid var(--gold-dim); border-radius: 100px; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 28px; opacity: 0; animation: fadeUp 0.7s 0.2s forwards; }
-    .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2.5s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px, 6vw, 82px); font-weight: 300; line-height: 1.06; color: var(--cream); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.9s 0.4s forwards; }
-    .hero h1 em { font-style: italic; color: var(--gold-light); }
-    .hero-sub { font-size: 19px; font-weight: 300; color: var(--mist); max-width: 680px; line-height: 1.7; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.9s 0.6s forwards; }
-    .hero-sub strong { color: var(--cream); font-weight: 400; }
-    .hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s 0.8s forwards; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--ink); font-size: 14px; font-weight: 500; padding: 16px 32px; border-radius: 2px; text-decoration: none; transition: all 0.2s; }
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 12px 40px rgba(212,165,116,0.3); }
-    .btn-primary svg { transition: transform 0.2s; }
-    .btn-primary:hover svg { transform: translateX(4px); }
-    .btn-text { display: inline-flex; align-items: center; gap: 8px; color: var(--cream); font-size: 14px; font-weight: 400; text-decoration: none; border-bottom: 1px solid var(--gold-dim); padding-bottom: 4px; transition: all 0.2s; }
-    .btn-text:hover { color: var(--gold); border-bottom-color: var(--gold); }
-
-    /* SHARED */
-    .section-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
-    .section-tag::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
-    h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; line-height: 1.1; color: var(--cream); margin-bottom: 24px; }
-    h2 em { font-style: italic; color: var(--gold-light); }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* SEASON NOTE */
-    .season-section { background: var(--forest); border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); padding: 56px 52px; }
-    .season-inner { max-width: 880px; margin: 0 auto; display: flex; gap: 32px; align-items: flex-start; }
-    .season-mark { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 300; font-style: italic; color: var(--gold); white-space: nowrap; padding-top: 3px; letter-spacing: 0.06em; }
-    .season-text { font-size: 16px; font-weight: 300; color: var(--mist); line-height: 1.8; }
-    .season-text strong { color: var(--cream); font-weight: 400; }
-
-    /* EXPERIENCES */
-    .experiences-section { padding: 120px 52px; max-width: 1200px; margin: 0 auto; }
-    .experiences-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 48px; }
-    .exp-card { background: rgba(255,255,255,0.02); padding: 40px 32px; border-top: 2px solid transparent; transition: all 0.3s; }
-    .exp-card:hover { border-top-color: var(--gold); background: rgba(212,165,116,0.05); }
-    .exp-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .exp-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--cream); margin-bottom: 12px; line-height: 1.25; }
-    .exp-card p { font-size: 14px; font-weight: 300; color: var(--mist); line-height: 1.75; margin-bottom: 20px; }
-    .exp-card p strong { color: var(--cream); font-weight: 400; }
-    .exp-suitable { font-size: 12px; color: var(--mist-dim); border-top: 1px solid var(--gold-dim); padding-top: 16px; line-height: 1.6; }
-    .exp-suitable span { color: var(--mist); }
-
-    /* HALAL EXPO MOMENT */
-    .moment-section { background: var(--forest); padding: 100px 52px; border-top: 1px solid var(--gold-dim); }
-    .moment-inner { max-width: 880px; margin: 0 auto; }
-    .moment-inner p { font-size: 18px; font-weight: 300; line-height: 1.82; color: var(--mist); margin-bottom: 20px; }
-    .moment-inner strong { color: var(--cream); font-weight: 400; }
-    .pull-quote { border-left: 2px solid var(--gold); padding: 22px 28px; margin: 32px 0; background: rgba(212,165,116,0.05); }
-    .pull-quote p { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.5; margin: 0; }
-
-    /* ABOUT */
-    .about-section { padding: 120px 52px; border-top: 1px solid var(--gold-dim); }
-    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .about-text p { font-size: 17px; font-weight: 300; line-height: 1.82; color: var(--mist); margin-bottom: 20px; }
-    .about-text strong { color: var(--cream); font-weight: 400; }
-    .team-stack { display: flex; flex-direction: column; gap: 2px; }
-    .team-member { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 24px; background: rgba(255,255,255,0.02); align-items: start; transition: background 0.2s; text-decoration: none; }
-    .team-member:hover { background: rgba(212,165,116,0.05); }
-    .team-avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 1px solid var(--gold-dim); background: var(--forest); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .team-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-    .team-initials { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: rgba(212,165,116,0.4); }
-    .team-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--cream); margin-bottom: 2px; }
-    .team-role { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    .team-bio { font-size: 13px; font-weight: 300; color: var(--mist); line-height: 1.6; }
-
-    /* INQUIRY FORM */
-    .inquiry-section { background: var(--forest); padding: 120px 52px; border-top: 1px solid var(--gold-dim); }
-    .inquiry-inner { max-width: 800px; margin: 0 auto; }
-    .inquiry-intro { margin-bottom: 52px; }
-    .inquiry-intro p { font-size: 18px; font-weight: 300; color: var(--mist); line-height: 1.7; margin-top: 16px; }
-    .inquiry-intro strong { color: var(--cream); font-weight: 400; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-field { display: flex; flex-direction: column; gap: 8px; }
-    .form-field.full { grid-column: 1 / -1; }
-    .form-field label { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); }
-    .form-field input, .form-field select, .form-field textarea { background: rgba(255,255,255,0.04); border: 1px solid var(--gold-dim); color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 300; padding: 14px 18px; border-radius: 2px; outline: none; transition: border-color 0.2s; width: 100%; }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: rgba(212,165,116,0.5); }
-    .form-field select option { background: var(--forest); color: var(--cream); }
-    .form-field textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
-    .form-note { font-size: 12px; color: var(--mist); margin-top: 8px; }
-    .form-submit { display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--ink); font-size: 14px; font-weight: 500; padding: 16px 36px; border-radius: 2px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; margin-top: 8px; }
-    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
-    .form-submit svg { transition: transform 0.2s; }
-    .form-submit:hover svg { transform: translateX(4px); }
-    #form-success { display: none; padding: 24px 28px; background: rgba(212,165,116,0.08); border: 1px solid var(--gold-dim); margin-top: 24px; }
-    #form-success p { font-size: 15px; font-weight: 300; color: var(--cream); line-height: 1.6; }
-    #form-success strong { color: var(--gold); font-weight: 400; }
-
-    /* ECOSYSTEM */
-    .ecosystem-section { padding: 64px 52px; text-align: center; border-top: 1px solid var(--gold-dim); }
-    .ecosystem-inner { max-width: 800px; margin: 0 auto; }
-    .ecosystem-label { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mist); margin-bottom: 24px; }
-    .ecosystem-links { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
-    .ecosystem-link { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--mist); text-decoration: none; transition: color 0.2s; }
-    .ecosystem-link:hover { color: var(--gold); }
-
-    /* FOOTER */
-    footer { border-top: 1px solid var(--gold-dim); padding: 48px 52px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--cream); letter-spacing: 0.08em; }
-    .footer-logo span { color: var(--gold); }
-    .footer-meta { display: flex; gap: 24px; align-items: center; }
-    .footer-meta a { font-size: 12px; color: var(--mist); text-decoration: none; transition: color 0.2s; }
-    .footer-meta a:hover { color: var(--gold); }
-    footer p { font-size: 12px; color: var(--mist); }
-
-    @media (max-width: 900px) {
-      nav { padding: 20px 24px; }
-      .nav-links .nav-link { display: none; }
-      .hero { padding: 120px 24px 80px; }
-      .season-section { padding: 48px 24px; }
-      .season-inner { flex-direction: column; gap: 16px; }
-      .experiences-section { padding: 80px 24px; }
-      .experiences-grid { grid-template-columns: 1fr; }
-      .moment-section { padding: 80px 24px; }
-      .about-section { padding: 80px 24px; }
-      .about-inner { grid-template-columns: 1fr; gap: 48px; }
-      .inquiry-section { padding: 80px 24px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .form-field.full { grid-column: 1; }
-      .ecosystem-section { padding: 48px 24px; }
-      .ecosystem-links { gap: 28px; }
-      footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Islas Hospitality Group · Filipino warmth, served to the world</title>
+<meta name="description" content="From the family behind iSLAS Filipino BBQ &amp; Bar (Toronto, 2017–2025): Filipino events, kamayan dinners and chef-led experiences. Coming soon.">
+<meta property="og:title" content="The Islas Hospitality Group">
+<meta property="og:description" content="Filipino events, kamayan dinners and chef-led experiences. Coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-50%20-50%20100%20100'%3E%3Crect%20x='-50'%20y='-50'%20width='100'%20height='100'%20rx='18'%20fill='%232F5D3A'/%3E%3Cg%20fill='%23F4C543'%20transform='scale(.8)'%3E%3Ccircle%20r='16'/%3E%3Cpath%20d='M-5.5%20-21L5.5%20-21L2%20-47Q0%20-50%20-2%20-47Z'%20transform='rotate(0)'/%3E%3Cpath%20d='M-5.5%20-21L5.5%20-21L2%20-47Q0%20-50%20-2%20-47Z'%20transform='rotate(90)'/%3E%3Cpath%20d='M-5.5%20-21L5.5%20-21L2%20-47Q0%20-50%20-2%20-47Z'%20transform='rotate(180)'/%3E%3Cpath%20d='M-5.5%20-21L5.5%20-21L2%20-47Q0%20-50%20-2%20-47Z'%20transform='rotate(270)'/%3E%3Cpath%20d='M-4.5%20-21L4.5%20-21L1.8%20-39Q0%20-42%20-1.8%20-39Z'%20transform='rotate(45)'/%3E%3Cpath%20d='M-4.5%20-21L4.5%20-21L1.8%20-39Q0%20-42%20-1.8%20-39Z'%20transform='rotate(135)'/%3E%3Cpath%20d='M-4.5%20-21L4.5%20-21L1.8%20-39Q0%20-42%20-1.8%20-39Z'%20transform='rotate(225)'/%3E%3Cpath%20d='M-4.5%20-21L4.5%20-21L1.8%20-39Q0%20-42%20-1.8%20-39Z'%20transform='rotate(315)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#F4C543;--black:#141210;--ember:#B8432A;--coconut:#FAF6EE;--leaf:#2F5D3A;--ube:#6B4C9A;--muted:#6B625A;--line:#E6DED0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',Arial,system-ui,sans-serif;background:var(--coconut);color:var(--black);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.serif{font-family:'Lora',Georgia,serif}
+.hlogo{display:inline-flex;align-items:center;gap:.55em;text-decoration:none;line-height:1}
+.hsun{width:1.9em;height:1.9em;display:block}.hsun svg{width:100%;height:100%;overflow:visible;display:block}
+.htxt{display:flex;flex-direction:column;gap:.32em}
+.h1w{font-family:'Lora',Georgia,serif;font-weight:700;font-size:1.25em;letter-spacing:.16em}
+.h2w{font-weight:500;font-size:.5em;letter-spacing:.34em}
+nav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+nav a.home{text-decoration:none;font-size:16px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted)}.links a:hover{color:var(--leaf)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ember);color:#fff!important;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:999px;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(.92);transform:translateY(-1px)}
+.btn.sm{padding:9px 18px;font-size:14px}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:var(--black)!important}
+.btn.ghost.light{color:var(--coconut)!important}
+.label{display:block;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+h1,h2,h3{font-family:'Lora',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.2;margin-bottom:16px}
+h3{font-size:22px;line-height:1.3;margin-bottom:8px}
+h1 em,h2 em{font-style:italic;font-weight:400;color:var(--leaf)}
+p+p{margin-top:14px}
+.lead{font-size:19px;color:var(--muted);max-width:680px}
+section{padding:88px 0}
+.leafbg{background:var(--leaf);color:var(--coconut)}.leafbg .label{color:var(--gold)}.leafbg p,.leafbg .lead{color:rgba(250,246,238,.88)}.leafbg h2 em,.leafbg h1 em{color:var(--gold)}
+.blackbg{background:var(--black);color:var(--coconut)}.blackbg .label{color:var(--gold)}.blackbg p{color:rgba(250,246,238,.85)}
+.hero{padding:80px 0 96px;position:relative;overflow:hidden}
+.hero .bigsun{position:absolute;right:-120px;top:-40px;width:520px;height:520px;opacity:.16}.hero .bigsun svg{width:100%;height:100%;overflow:visible}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(250,246,238,.35);font-size:13px;font-weight:500;margin-bottom:28px;color:var(--coconut)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero h1{max-width:820px;margin-bottom:22px}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.card p{font-size:15px;color:var(--muted)}
+.soon{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#FCEFC4;color:#6A4E00;margin-bottom:14px}
+.for{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.quote{border-left:4px solid var(--gold);padding:4px 0 4px 22px;font-family:'Lora',Georgia,serif;font-style:italic;font-size:22px;line-height:1.5;margin:26px 0}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.value h3{font-size:20px}.value p{font-size:15px;color:var(--muted)}
+.value .w{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember);font-weight:600}
+.person{display:flex;gap:20px;align-items:center}
+.person img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #fff;flex:none}
+.person .role{font-size:14px;color:var(--leaf);font-weight:500}
+.person p{font-size:15px;color:var(--muted);margin-top:6px}
+.fam a{display:block;text-decoration:none;padding:18px 0;border-bottom:1px solid var(--line)}
+.fam a b{font-family:'Lora',Georgia,serif;font-size:20px}.fam a span{display:block;font-size:14px;color:var(--muted)}
+.cta{text-align:center}.cta .lead{margin:0 auto}.cta .actions{justify-content:center}
+footer{padding:44px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:32px}.links a:not(.btn){display:none}section{padding:64px 0}}
+@media (max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hero .bigsun{width:340px;height:340px;right:-150px}body{font-size:16px}nav a.home{font-size:13px}}
+</style>
 </head>
 <body>
+<nav><div class="wrap">
+  <a class="home" href="#" aria-label="The Islas Hospitality Group home"><span class="hlogo" style="font-size:1em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">HOSPITALITY GROUP</span></span></span></a>
+  <div class="links"><a href="#preparing">What's coming</a><a href="#story">Our story</a><a class="btn sm" href="mailto:info@islasto.com?subject=Join%20the%20Islas%20Hospitality%20Group%20list&body=Hi%2C%20please%20add%20me%20to%20the%20list.%0A%0AName%3A%0ACity%3A%0AI'm%20interested%20in%20(dinners%2C%20demos%2C%20workshops)%3A">Join the list</a></div>
+</div></nav>
 
-  <nav id="nav">
-    <a href="#" class="nav-logo">ISLAS<span>.</span></a>
-    <div class="nav-links">
-      <a href="#experiences" class="nav-link">Experiences</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#inquiry" class="nav-link">Inquire</a>
-      <a href="#inquiry" class="nav-cta">Book an experience</a>
+<header class="hero leafbg"><div class="wrap">
+  <div class="bigsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></div>
+  <div class="pill"><i></i>Coming soon · Toronto</div>
+  <h1>Filipino warmth, <em>served to the world.</em></h1>
+  <p class="lead">From the family behind iSLAS Filipino BBQ &amp; Bar (Toronto, 2017–2025). We're preparing Filipino events, kamayan dinners and chef-led experiences. Join the list to hear first.</p>
+  <div class="actions"><a class="btn" href="mailto:info@islasto.com?subject=Join%20the%20Islas%20Hospitality%20Group%20list&body=Hi%2C%20please%20add%20me%20to%20the%20list.%0A%0AName%3A%0ACity%3A%0AI'm%20interested%20in%20(dinners%2C%20demos%2C%20workshops)%3A">Join the list</a><a class="btn ghost light" href="#story">Read our story</a></div>
+</div></header>
+
+<section><div class="wrap split">
+  <div>
+    <span class="label">A note on where we are</span>
+    <h2>Rebuilding, <em>slowly and carefully.</em></h2>
+    <p>We closed iSLAS in 2025 after a time of deep personal and family change. We're taking our time to rebuild the right way, with the tools, team and foundation to do it well.</p>
+    <p>We're not taking bookings yet. When we're ready, the people on our list will be the first to know.</p>
+  </div>
+  <div class="quote">Kain tayo! Let's eat. There's always room at our table.</div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)" id="preparing"><div class="wrap">
+  <span class="label">What we're preparing</span>
+  <h2>Experiences that <em>nourish and teach.</em></h2>
+  <p class="lead">Every experience will carry the same intention: food as a way to connect people, culture and stories.</p>
+  <div class="grid g3" style="margin-top:36px">
+    <div class="card"><span class="soon">Coming soon</span><h3>Kamayan &amp; storytelling dinners</h3><p>Eat with your hands, share everything. Multi-course Filipino dinners where each dish is a chapter, with Chef Marc telling the story between courses.</p><p class="for">For private hosts, cultural groups, companies and community celebrations.</p></div>
+    <div class="card"><span class="soon">Coming soon</span><h3>Live cooking demos</h3><p>Chef Marc at festivals, expos and community events: Filipino technique, signature flavour and a story worth hearing.</p><p class="for">For food festivals, cultural expos and brand events.</p></div>
+    <div class="card"><span class="soon">Coming soon</span><h3>Workshops for food creators</h3><p>Practical sessions for aspiring chefs and food founders, built on eight years of running a restaurant, with tools from Islas Tech.</p><p class="for">For culinary schools, food entrepreneurs and community groups.</p></div>
+  </div>
+</div></section>
+
+<section class="blackbg"><div class="wrap split">
+  <div>
+    <span class="label">Back on stage</span>
+    <h2 style="color:var(--coconut)">Halal Expo Canada, <em style="color:var(--gold)">June 11, 2026.</em></h2>
+    <p>Our first live appearance after closing iSLAS was a cooking demo at Halal Expo Canada in Toronto. It reminded us why we started: the food, the conversations, and the aspiring chefs and bakers who stayed after to ask how to start.</p>
+  </div>
+  <div class="quote" style="color:var(--coconut)">“Every person who came up after that demo and said ‘I want to open something someday’: that's who we're building this for.”</div>
+</div></section>
+
+<section id="story"><div class="wrap">
+  <span class="label">Our story</span>
+  <h2>Eight years of building. <em>Everything we create comes from that.</em></h2>
+  <div class="split" style="margin-top:24px">
+    <div>
+      <p>From December 2017 to 2025, Chef Marc and Mariel Buenaventura ran iSLAS Filipino BBQ &amp; Bar in Toronto. It grew to two locations, more than 20 staff and three annual Night Markets: a Filipino community built around a table.</p>
+      <p>iSLAS was featured in BlogTO, Foodism and Toronto Life, and recognised by the Philippine Consulate during Filipino Restaurant Month in 2022 and 2025.</p>
+      <p>The Islas Hospitality Group carries that table forward.</p>
     </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="status-pill">
-        <span class="dot"></span>
-        <span>Carefully rebuilding · Accepting select inquiries</span>
-      </div>
-      <h1>Food is <em>storytelling.</em><br>Business is <em>systems.</em><br>We bring both.</h1>
-      <p class="hero-sub">Islas Hospitality Group creates <strong>chef-led dinners, cultural cooking experiences, and operator workshops</strong> — rooted in Filipino culinary tradition and eight years of building a food business from the ground up.</p>
-      <div class="hero-actions">
-        <a href="#inquiry" class="btn-primary">
-          Submit an inquiry
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#experiences" class="btn-text">See what we offer →</a>
-      </div>
+    <div class="grid" style="gap:24px">
+      <div class="person"><img src="marcheadshot.png" alt="Chef Marc Buenaventura"><div><h3 style="margin:0">Chef Marc Buenaventura</h3><div class="role">Culinary Director</div><p>Eight years running the iSLAS kitchen. Author of <em>Finding Islas</em> (in progress). <a href="https://marcbuen.com" style="color:var(--leaf)">marcbuen.com →</a></p></div></div>
+      <div class="person"><img src="mariel.png" alt="Mariel Buenaventura"><div><h3 style="margin:0">Mariel Buenaventura</h3><div class="role">Operations</div><p>20+ years in finance and operations; the systems behind every event. Founder of Islas Tech. <a href="https://marielbuenaventura.com" style="color:var(--leaf)">marielbuenaventura.com →</a></p></div></div>
     </div>
-  </section>
+  </div>
+</div></section>
 
-  <!-- SEASON NOTE -->
-  <section class="season-section">
-    <div class="season-inner">
-      <div class="season-mark">A note on where we are</div>
-      <p class="season-text">We paused restaurant operations in late 2025 following a period of significant personal and professional transition. We are <strong>rebuilding carefully</strong> — taking select events and experiences that align with where we are going, not where we have been. If you are reading this, you found us at the right moment. <strong>We would love to hear what you are building.</strong></p>
-    </div>
-  </section>
+<section style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+  <span class="label">What we believe</span>
+  <div class="grid g4" style="margin-top:12px">
+    <div class="value"><div class="w">Malasakit</div><h3>Care</h3><p>We care for every guest as family.</p></div>
+    <div class="value"><div class="w">Bayanihan</div><h3>Together</h3><p>We build with our team, suppliers and community.</p></div>
+    <div class="value"><div class="w">Pride</div><h3>Heritage</h3><p>Filipino flavours, told honestly and proudly.</p></div>
+    <div class="value"><div class="w">Sustainability</div><h3>Lasting</h3><p>Less waste, local partners, a business that lasts.</p></div>
+  </div>
+</div></section>
 
-  <!-- EXPERIENCES -->
-  <section class="experiences-section" id="experiences">
-    <div class="section-tag reveal">What we create</div>
-    <h2 class="reveal">Experiences that <em>nourish and teach.</em></h2>
-    <p class="reveal" style="font-size:18px;font-weight:300;color:var(--mist);max-width:720px;line-height:1.7;margin-bottom:0;">Every experience we design carries the same intention: food as a vehicle for connection, culture, and genuine learning. We do not produce events that feel generic. <strong>Each engagement is built around the specific occasion, audience, and story you want to tell.</strong></p>
-    <div class="experiences-grid">
-      <div class="exp-card reveal">
-        <div class="exp-tag">Dining</div>
-        <h3>Storytelling dinners</h3>
-        <p>Intimate multi-course dinners where each dish is a chapter. <strong>Filipino culinary tradition, family memory, and cultural identity</strong> served with precision and warmth. Chef Marc narrates between courses — connecting food to place, to people, to purpose.</p>
-        <div class="exp-suitable"><span>Suited for:</span> private hosts, cultural institutions, corporate dining, community celebrations, brand experiences.</div>
-      </div>
-      <div class="exp-card reveal">
-        <div class="exp-tag">Demonstration</div>
-        <h3>Live cooking demos</h3>
-        <p>Chef Marc at festivals, expos, corporate events, and community gatherings. <strong>Filipino technique, signature flavour, and a story worth hearing.</strong> Available for a single appearance or a series of engagements across Canada and internationally.</p>
-        <div class="exp-suitable"><span>Suited for:</span> food festivals, cultural expos, brand activations, media appearances, community events.</div>
-      </div>
-      <div class="exp-card reveal">
-        <div class="exp-tag">Education</div>
-        <h3>Operator workshops</h3>
-        <p>Practical intensives for food business founders and operators — from <strong>financial clarity and systems thinking to menu engineering and sustainable kitchen practice.</strong> Built on eight years of real operator experience, not textbook theory.</p>
-        <div class="exp-suitable"><span>Suited for:</span> aspiring chefs, food entrepreneurs, culinary schools, accelerators, hospitality associations.</div>
-      </div>
-    </div>
-  </section>
+<section class="cta leafbg"><div class="wrap">
+  <span class="label">Be the first to know</span>
+  <h2 style="color:var(--coconut)">Join our table.</h2>
+  <p class="lead">We'll share our first dinners, demos and workshops with the list first. Salamat po!</p>
+  <div class="actions"><a class="btn" href="mailto:info@islasto.com?subject=Join%20the%20Islas%20Hospitality%20Group%20list&body=Hi%2C%20please%20add%20me%20to%20the%20list.%0A%0AName%3A%0ACity%3A%0AI'm%20interested%20in%20(dinners%2C%20demos%2C%20workshops)%3A">Join the list</a></div>
+</div></section>
 
-  <!-- HALAL EXPO MOMENT -->
-  <section class="moment-section">
-    <div class="moment-inner">
-      <div class="section-tag reveal">Returning to the stage</div>
-      <h2 class="reveal">We were at <em>Halal Expo Canada,</em><br>June 11, 2026.</h2>
-      <p class="reveal">After pausing public appearances following the closure of iSLAS in 2025, our first return to a live stage was a cooking demo at Halal Expo Canada in Toronto. It was a reminder of why we started — the food, the conversation, the aspiring chefs and bakers who came up after the demo with questions about how to start, how to survive, how to build something that lasts.</p>
-      <div class="pull-quote reveal">
-        <p>"Every person who came up after that demo and said 'I want to open something someday' — that is who we are building this for."</p>
-      </div>
-      <p class="reveal">That energy is what drives the operator workshops, the storytelling dinners, and everything we are quietly building through <a href="https://islastech.tech" style="color:var(--gold);text-decoration:none;">Islas Tech</a>. If you were there, thank you. If you weren't — we're just getting started.</p>
-    </div>
-  </section>
+<section style="padding:56px 0"><div class="wrap split">
+  <div><span class="label">The Islas family</span><h2>One family, three homes.</h2></div>
+  <div class="fam">
+    <a href="https://islastech.tech"><b>Islas Tech</b><span>AI co-founder for hospitality creators</span></a>
+    <a href="https://marcbuen.com"><b>Chef Marc Buenaventura</b><span>Chef, storyteller and author</span></a>
+    <a href="https://marielbuenaventura.com"><b>Mariel Buenaventura</b><span>Finance, operations and Islas Tech</span></a>
+  </div>
+</div></section>
 
-  <!-- ABOUT -->
-  <section class="about-section" id="about">
-    <div class="about-inner">
-      <div class="about-text reveal">
-        <div class="section-tag">About us</div>
-        <h2>Eight years of building.<br><em>Everything we create comes from that.</em></h2>
-        <p>Islas Hospitality Group is led by Chef Marc and Mariel Buenaventura — the two people who ran iSLAS Filipino BBQ &amp; Bar in Toronto from 2017 to 2025. Two locations. 20+ staff. Three annual Night Markets. A Filipino community built around a table.</p>
-        <p>We know what it costs to run a food business. We also know what it looks like when hospitality is done with <strong>precision, care, and genuine cultural intention.</strong> Every experience we create draws on both sides of that knowledge.</p>
-        <p>Islas Hospitality Group is the live execution layer of the broader Islas ecosystem — the place where the food, the story, and the systems thinking all come together in a room with real people.</p>
-      </div>
-      <div class="team-stack reveal">
-        <a href="https://marcbuen.com" class="team-member">
-          <div class="team-avatar">
-            <img src="marcheadshot.png" alt="Chef Marc Buenaventura" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=team-initials>MB</span>'">
-          </div>
-          <div>
-            <div class="team-name">Chef Marc Buenaventura</div>
-            <div class="team-role">Culinary Director</div>
-            <p class="team-bio">Eight years running iSLAS. Featured in BlogTO, Foodism, Toronto Life. Recognised by the Philippine Consulate 2022 &amp; 2025. Author of <em>Finding Islas</em>. Visit marcbuen.com →</p>
-          </div>
-        </a>
-        <a href="https://marielbuenaventura.com" class="team-member">
-          <div class="team-avatar">
-            <img src="mariel.png" alt="Mariel Buenaventura" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=team-initials>MB</span>'">
-          </div>
-          <div>
-            <div class="team-name">Mariel Buenaventura</div>
-            <div class="team-role">Operations &amp; Co-Founder</div>
-            <p class="team-bio">20+ years in finance and operations. The systems and logistics behind every event. Also building Islas Tech — the operating system for small hospitality operators. Visit marielbuenaventura.com →</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- INQUIRY FORM -->
-  <section class="inquiry-section" id="inquiry">
-    <div class="inquiry-inner">
-      <div class="inquiry-intro reveal">
-        <div class="section-tag">Book an experience</div>
-        <h2>Tell us about<br><em>your occasion.</em></h2>
-        <p>We review every inquiry personally. <strong>No automated responses, no generic packages.</strong> Tell us what you are planning and we will come back to you within 48 hours with an honest answer about whether we are the right fit.</p>
-      </div>
-      <form id="inquiry-form" class="reveal" onsubmit="handleSubmit(event)">
-        <div class="form-grid">
-          <div class="form-field">
-            <label for="name">Your name</label>
-            <input type="text" id="name" name="name" placeholder="Full name" required>
-          </div>
-          <div class="form-field">
-            <label for="email">Email address</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required>
-          </div>
-          <div class="form-field">
-            <label for="org">Organisation or event name</label>
-            <input type="text" id="org" name="org" placeholder="Company, festival, personal event...">
-          </div>
-          <div class="form-field">
-            <label for="type">Type of experience</label>
-            <select id="type" name="type" required>
-              <option value="" disabled selected>Select one</option>
-              <option>Storytelling dinner — private</option>
-              <option>Storytelling dinner — community or corporate</option>
-              <option>Live cooking demo — festival or expo</option>
-              <option>Live cooking demo — corporate or brand</option>
-              <option>Operator workshop — private cohort</option>
-              <option>Operator workshop — institutional</option>
-              <option>Other — I'll describe below</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="date">Approximate date or timeframe</label>
-            <input type="text" id="date" name="date" placeholder="e.g. September 2026, flexible...">
-          </div>
-          <div class="form-field">
-            <label for="guests">Approximate guest count</label>
-            <input type="text" id="guests" name="guests" placeholder="e.g. 20 guests, 200 attendees...">
-          </div>
-          <div class="form-field full">
-            <label for="message">Tell us about your occasion</label>
-            <textarea id="message" name="message" placeholder="What are you planning? Who is it for? What do you want people to feel or learn?" required></textarea>
-          </div>
-          <div class="form-field full">
-            <label for="heard">How did you find us?</label>
-            <input type="text" id="heard" name="heard" placeholder="e.g. Halal Expo, Instagram, a friend...">
-          </div>
-        </div>
-        <p class="form-note">We review all inquiries personally and respond within 48 hours.</p>
-        <button type="submit" class="form-submit">
-          Submit inquiry
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-      <div id="form-success">
-        <p><strong>Thank you — we received your inquiry.</strong> We review every submission personally and will be back in touch within 48 hours.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ECOSYSTEM -->
-  <section class="ecosystem-section">
-    <div class="ecosystem-inner">
-      <div class="ecosystem-label">Part of the Islas ecosystem</div>
-      <div class="ecosystem-links">
-        <a href="https://islastech.tech" class="ecosystem-link">Islas Tech</a>
-        <a href="https://marcbuen.com" class="ecosystem-link">Chef Marc</a>
-        <a href="https://marielbuenaventura.com" class="ecosystem-link">Mariel</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-logo">ISLAS<span>.</span></div>
-    <div class="footer-meta">
-      <a href="#experiences">Experiences</a>
-      <a href="#about">About</a>
-      <a href="#inquiry">Inquire</a>
-      <a href="mailto:info@islasto.com">info@islasto.com</a>
-    </div>
-    <p>© 2026 Islas Hospitality Group · Toronto, Canada</p>
-  </footer>
-
-  <script>
-    const nav = document.getElementById('nav');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    function handleSubmit(e) {
-      e.preventDefault();
-      const form = document.getElementById('inquiry-form');
-      const success = document.getElementById('form-success');
-      const data = new FormData(form);
-      const mailto = `mailto:info@islasto.com?subject=Islas Hospitality Inquiry — ${data.get('type')}&body=Name: ${data.get('name')}%0AEmail: ${data.get('email')}%0AOrganisation: ${data.get('org')}%0AType: ${data.get('type')}%0ADate: ${data.get('date')}%0AGuests: ${data.get('guests')}%0AHow found: ${data.get('heard')}%0A%0AMessage:%0A${data.get('message')}`;
-      window.location.href = mailto;
-      form.style.display = 'none';
-      success.style.display = 'block';
-    }
-  </script>
+<footer><div class="wrap">
+  <span><span class="hlogo" style="font-size:0.8em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">HOSPITALITY GROUP</span></span></span></span>
+  <span>© 2026 The Islas Hospitality Group · Toronto, Canada · <a href="mailto:info@islasto.com">info@islasto.com</a> · <a href="https://instagram.com/islashospitalitygroup">Instagram</a></span>
+</div></footer>
 </body>
 </html>
