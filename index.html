@@ -67,16 +67,21 @@ section{padding:88px 0}
 .fam a b{font-family:'Lora',Georgia,serif;font-size:20px}.fam a span{display:block;font-size:14px;color:var(--muted)}
 .cta{text-align:center}.cta .lead{margin:0 auto}.cta .actions{justify-content:center}
 footer{padding:44px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+footer .ftop{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:32px}
+.fgroups{display:grid;grid-template-columns:repeat(3,minmax(150px,auto));gap:20px 48px}
+.fgroups h4{font-family:'Poppins',Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:10px}
+.fgroups ul{list-style:none}.fgroups li{margin-bottom:6px}.fgroups a{color:var(--black)}
+footer .legal{border-top:1px solid var(--line);padding-top:20px;font-size:13px}
+.storyline{font-size:19px;max-width:760px;margin-top:8px}.storyline a{color:var(--leaf);font-weight:600}
 footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
 @media (max-width:900px){.g3,.g4{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:32px}.links a:not(.btn){display:none}section{padding:64px 0}}
-@media (max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.hero .bigsun{width:340px;height:340px;right:-150px}body{font-size:16px}nav a.home{font-size:13px}}
+@media (max-width:600px){.g2,.g3,.g4,.fgroups{grid-template-columns:1fr}.hero .bigsun{width:340px;height:340px;right:-150px}body{font-size:16px}nav a.home{font-size:13px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="home" href="#" aria-label="The Islas Hospitality Group home"><span class="hlogo" style="font-size:1em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">HOSPITALITY GROUP</span></span></span></a>
-  <div class="links"><a href="#preparing">What's coming</a><a href="#story">Our story</a><a class="btn sm" href="mailto:info@islasto.com?subject=Join%20the%20Islas%20Hospitality%20Group%20list&body=Hi%2C%20please%20add%20me%20to%20the%20list.%0A%0AName%3A%0ACity%3A%0AI'm%20interested%20in%20(dinners%2C%20demos%2C%20workshops)%3A">Join the list</a></div>
+  <div class="links"><a href="#preparing">What's coming</a><a href="#story">Our story</a><a href="#enquiries">Enquiries</a><a class="btn sm" href="mailto:info@islasto.com?subject=Join%20the%20Islas%20Hospitality%20Group%20list&body=Hi%2C%20please%20add%20me%20to%20the%20list.%0A%0AName%3A%0ACity%3A%0AI'm%20interested%20in%20(dinners%2C%20demos%2C%20workshops)%3A">Join the list</a></div>
 </div></nav>
 
 <header class="hero leafbg"><div class="wrap">
@@ -120,6 +125,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
 <section id="story"><div class="wrap">
   <span class="label">Our story</span>
   <h2>Eight years of building. <em>Everything we create comes from that.</em></h2>
+  <p class="lead storyline">Since 2017, Islas has brought Filipino food and gatherings to Toronto. The lessons from our kitchen became <a href="https://islastech.tech">Islas Tech</a>, free tools that help food creators know their numbers.</p>
   <div class="split" style="margin-top:24px">
     <div>
       <p>From December 2017 to 2025, Chef Marc and Mariel Buenaventura ran iSLAS Filipino BBQ &amp; Bar in Toronto. It grew to two locations, more than 20 staff and three annual Night Markets: a Filipino community built around a table.</p>
@@ -143,6 +149,18 @@ footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
   </div>
 </div></section>
 
+<section id="enquiries"><div class="wrap split">
+  <div>
+    <span class="label">Event &amp; dinner enquiries</span>
+    <span class="soon">Coming soon</span>
+    <h2>Hosting something? <em>We'd love to hear about it, soon.</em></h2>
+  </div>
+  <div>
+    <p>Enquiries for kamayan dinners, private events and cooking demos will open here on islasto.com when we relaunch. We're not taking enquiries or bookings yet.</p>
+    <p>This is separate from the Islas Tech waitlist. To hear first when enquiries open, join our list below.</p>
+  </div>
+</div></section>
+
 <section class="cta leafbg"><div class="wrap">
   <span class="label">Be the first to know</span>
   <h2 style="color:var(--coconut)">Join our table.</h2>
@@ -160,8 +178,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
 </div></section>
 
 <footer><div class="wrap">
+  <div class="ftop">
   <span><span class="hlogo" style="font-size:0.8em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">HOSPITALITY GROUP</span></span></span></span>
-  <span>© 2026 The Islas Hospitality Group · a business name of 1001561700 Ontario Inc. · Toronto, Canada · <a href="mailto:info@islasto.com">info@islasto.com</a> · <a href="https://instagram.com/islashospitalitygroup">Instagram</a></span>
+  <div class="fgroups" role="navigation" aria-label="Footer">
+    <div><h4>Islas Tech</h4><ul><li><a href="https://islastech.tech">Islas Tech</a></li><li><a href="https://islasmarket.com">Islas Market</a></li></ul></div>
+    <div><h4>Our heritage</h4><ul><li><a href="https://instagram.com/islasto">Instagram @islasto</a> (since 2017)</li></ul></div>
+    <div><h4>The people</h4><ul><li><a href="https://marielbuenaventura.com">Mariel Buenaventura</a></li><li><a href="https://marcbuen.com">Chef Marc Buenaventura</a></li></ul></div>
+  </div>
+  </div>
+  <div class="legal">© 2026 The Islas Hospitality Group, a brand of Buenaventura 11926 Inc., Toronto, Canada. · <a href="mailto:info@islasto.com">info@islasto.com</a></div>
 </div></footer>
 </body>
 </html>
