@@ -24,7 +24,11 @@ a{color:inherit}img{max-width:100%;display:block}
 .htxt{display:flex;flex-direction:column;gap:.32em}
 .h1w{font-family:'Lora',Georgia,serif;font-weight:700;font-size:1.25em;letter-spacing:.16em}
 .h2w{font-weight:500;font-size:.5em;letter-spacing:.34em}
-nav{position:sticky;top:0;z-index:50;background:rgba(250,246,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:#141210;border-bottom:1px solid #000}
+nav .links a{color:#FAF6EE}
+.logo-img{height:44px;width:auto;display:block}
+.logo-foot{height:56px;width:auto;display:block}
+@media (max-width:600px){.logo-img{height:36px}}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
 nav a.home{text-decoration:none;font-size:16px}
 .links{display:flex;gap:26px;align-items:center}
@@ -74,7 +78,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="home" href="#" aria-label="iSLAS Filipino BBQ &amp; Bar home"><span class="hlogo" style="font-size:1em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">FILIPINO BBQ &amp; BAR</span></span></span></a>
+  <a class="home" href="#" aria-label="iSLAS Filipino BBQ &amp; Bar home"><img src="islas-logo-gold.png" alt="iSLAS Filipino BBQ &amp; Bar" class="logo-img"></a>
   <div class="links"><a href="#story">Our story</a><a href="#believe">What we believe</a></div>
 </div></nav>
 
@@ -120,7 +124,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--leaf)}
 
 <footer><div class="wrap">
   <div class="ftop">
-  <span><span class="hlogo" style="font-size:0.8em;color:#141210"><span class="hsun"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#F4C543"><circle r="16"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(0)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(90)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(180)"/><path d="M-5.5 -21L5.5 -21L2 -47Q0 -50 -2 -47Z" transform="rotate(270)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(45)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(135)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(225)"/><path d="M-4.5 -21L4.5 -21L1.8 -39Q0 -42 -1.8 -39Z" transform="rotate(315)"/></g></svg></span><span class="htxt"><span class="h1w">ISLAS</span><span class="h2w">FILIPINO BBQ &amp; BAR</span></span></span></span>
+  <img src="islas-logo-dark.png" alt="iSLAS Filipino BBQ &amp; Bar" class="logo-foot">
   <div class="fgroups" role="navigation" aria-label="Footer">
     <div><h4>Our heritage</h4><ul><li><a href="https://instagram.com/islasto">Instagram @islasto</a> (since 2017)</li></ul></div>
   </div>
